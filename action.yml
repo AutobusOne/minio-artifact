@@ -51,7 +51,7 @@ outputs:
 
 runs:
   using: docker
-  image: 'docker://ghcr.io/autobusone/minio-artifact:1.1.0'
+  image: 'docker://ghcr.io/autobusone/minio-artifact:1.1.1'
 
 branding:
   icon: 'archive'

@@ -125,7 +125,7 @@ case "$OPERATION" in
     fi
     
     echo "artifact-url=$ARTIFACT_URL" >> $GITHUB_OUTPUT
-    echo "status=success" >> $GITHUB_OUTPUT
+    echo "operation-status=success" >> $GITHUB_OUTPUT
     echo "Upload completed successfully"
     ;;
     
@@ -190,7 +190,7 @@ case "$OPERATION" in
       fi
     fi
     
-    echo "status=success" >> $GITHUB_OUTPUT
+    echo "operation-status=success" >> $GITHUB_OUTPUT
     echo "Download completed successfully"
     ;;
     
@@ -217,9 +217,9 @@ case "$OPERATION" in
     
     if [ "$DELETED" = "false" ]; then
       echo "Warning: artifact not found: $ARTIFACT_NAME"
-      echo "status=not_found" >> $GITHUB_OUTPUT
+      echo "operation-status=not_found" >> $GITHUB_OUTPUT
     else
-      echo "status=success" >> $GITHUB_OUTPUT
+      echo "operation-status=success" >> $GITHUB_OUTPUT
       echo "Delete completed successfully"
     fi
     ;;
