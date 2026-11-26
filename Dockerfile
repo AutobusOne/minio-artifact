@@ -1,28 +1,29 @@
-FROM alpine:3.19
+# syntax=docker/dockerfile:1
+FROM alpine:3.24
 
 # Метаданные образа
 LABEL maintainer="AutobusOne"
 LABEL description="MinIO Client (mc) для GitHub Actions"
-LABEL version="1.0"
 
 # Установка необходимых пакетов
 RUN apk add --no-cache \
     bash \
-    curl \
     ca-certificates \
     tar \
     gzip
 
-# Скачивание и установка MinIO Client
-RUN cd /tmp && \
-    curl -L https://dl.min.io/client/mc/release/linux-amd64/mc -o mc && \
-    mv mc /usr/local/bin/mc && \
-    chmod +x /usr/local/bin/mc && \
-    mc --version
+# MinIO Client: dl.min.io закрыт (410 Gone), проект minio/mc в архиве.
+# Берём последний релиз из GitHub и сверяем sha256, чтобы вместо бинарника
+# не подложилась страница с ошибкой или подменённый файл.
+ARG MC_VERSION=RELEASE.2025-08-13T08-35-41Z
+ARG MC_SHA256=01f866e9c5f9b87c2b09116fa5d7c06695b106242d829a8bb32990c00312e891
+ADD --checksum=sha256:${MC_SHA256} --chmod=755 \
+    https://github.com/minio/mc/releases/download/${MC_VERSION}/mc.linux-amd64.${MC_VERSION} \
+    /usr/local/bin/mc
+RUN mc --version
 
 # Копируем entrypoint скрипт
-COPY entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
+COPY --chmod=755 entrypoint.sh /entrypoint.sh
 
 # Создаем рабочую директорию
 WORKDIR /github/workspace
